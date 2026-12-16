@@ -16,6 +16,7 @@ fun signingProp(key: String) = localProps.getProperty(key)
 android {
     namespace = "com.brainforge"
     compileSdk = 35
+    buildToolsVersion = "34.0.0"
 
     defaultConfig {
         applicationId = "com.brainforge"
@@ -59,6 +60,11 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    lint {
+        // Vital lint is run separately (lintDebug); don't let it gate packaging.
+        checkReleaseBuilds = false
     }
 
     packaging {
