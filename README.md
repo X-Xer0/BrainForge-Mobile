@@ -1,8 +1,8 @@
 # BrainForge
 
-An evidence-honest daily brain-gym for Android — built for a Realme 5 Pro
-(Android 11, Snapdragon 712), installable as a single sideloaded APK, fully
-offline, no account, no ads, no network permission.
+An evidence-honest daily brain-gym for Android phones — installable as a
+single sideloaded APK, fully offline, no account, no ads, no network
+permission.
 
 > Practice improves the tasks you practise. BrainForge trains six specific,
 > measurable skills and shows you exactly what changed — it does **not** claim
@@ -29,9 +29,9 @@ streak reset to zero.
 1. Download `brainforge-release.apk` from the GitHub release (or build it below).
 2. On the phone: allow *Install via unknown apps* for your browser/files app.
 3. Open the APK → Install.
-4. In system Settings → Apps → BrainForge, enable **Autostart** and set battery
-   to **Unrestricted** (Realme UI kills background apps otherwise, which would
-   break the daily reminder).
+4. In system Settings → Apps → BrainForge, allow the app to run in the
+   background and set battery to **Unrestricted** if your Android phone
+   restricts background apps — otherwise the daily reminder may be killed.
 
 Your data stays on the phone. Settings → Export backup saves everything to a
 JSON file you can re-import on a new phone.
