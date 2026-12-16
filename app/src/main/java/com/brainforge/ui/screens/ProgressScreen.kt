@@ -129,7 +129,9 @@ fun ProgressScreen(
                         )
                     }
                     Text(
-                        text = "${goal.completedThisWeek} of ${goal.goalDays} days this week · ${goal.freezesLeftThisWeek} freezes left",
+                        text = "${goal.completedThisWeek} of ${goal.goalDays} days this week · " +
+                            "${goal.freezesLeftThisWeek} " +
+                            if (goal.freezesLeftThisWeek == 1) "freeze" else "freezes" + " left",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

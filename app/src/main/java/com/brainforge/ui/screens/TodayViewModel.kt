@@ -7,9 +7,11 @@ import com.brainforge.data.BrainForgeRepository
 import com.brainforge.data.UiSettings
 import com.brainforge.domain.engines.DailyRotation
 import com.brainforge.domain.engines.GoalMath
+import com.brainforge.domain.engines.StarterDeck
 import com.brainforge.domain.model.DailyLog
 import com.brainforge.domain.model.ExerciseId
 import com.brainforge.domain.model.GoalStatus
+import com.brainforge.domain.model.SrsItem
 import com.brainforge.ui.components.mondayOfWeek
 import java.time.LocalDate
 import java.time.ZoneId
@@ -17,6 +19,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 data class TodayUiState(
     val loading: Boolean = true,
@@ -37,6 +40,26 @@ class TodayViewModel(
 ) : ViewModel() {
 
     private val initialEpochDay: Long = LocalDate.now().toEpochDay()
+
+    init {
+        // First run: seed the starter recall deck so the daily queue is never
+        // a dead end. RetrievalSession also seeds defensively.
+        viewModelScope.launch {
+            runCatching {
+                if (repo.srsCount() == 0) {
+                    val now = System.currentTimeMillis()
+                    repo.addSrsItems(
+                        StarterDeck.items.map { (front, back) ->
+                            // dueAtMs = 0 (epoch): the due-flow captured its "now"
+                            // before this seed ran, so dueAt=now would hide the
+                            // deck until the next process start.
+                            SrsItem(front = front, back = back, box = 0, dueAtMs = 0, createdAtMs = now)
+                        }
+                    )
+                }
+            }
+        }
+    }
 
     val uiState: StateFlow<TodayUiState> = combine(
         repo.observeSettings(),

@@ -234,11 +234,6 @@ fun OnboardingScreen(
                             )
                         }
                     }
-                    Text(
-                        text = "Reminder at " + String.format(Locale.US, "%02d:%02d", reminderHour, reminderMinute),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -262,6 +257,22 @@ fun OnboardingScreen(
                 .padding(horizontal = 24.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            if (step == 2) {
+                Text(
+                    text = "Reminder at " +
+                        String.format(Locale.US, "%02d:%02d", reminderHour, reminderMinute),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics {
+                            contentDescription =
+                                "Reminder at $reminderHour" +
+                                    String.format(Locale.US, ":%02d", reminderMinute)
+                        },
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                )
+            }
             if (step > 0) {
                 TextButton(
                     onClick = { step-- },

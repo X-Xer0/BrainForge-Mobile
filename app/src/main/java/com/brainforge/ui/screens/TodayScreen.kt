@@ -253,7 +253,7 @@ fun TodayScreen(
                 }
                 TextButton(
                     onClick = onOpenRetrieval,
-                    enabled = state.dueCount > 0,
+                    enabled = true,
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .semantics { contentDescription = "Review due recalls now" }
